@@ -21,6 +21,7 @@
       <li><a>about</a></li>
       <li><a>call us</a></li>
       <li><a>programs</a></li>
+      <li onclick="scrollY1()"><a>Articles</a></li>
     </ul>
   </header>
 <div class=".news-ticker">
@@ -66,10 +67,29 @@
           في هذا الموقع، نقدم لك أدوات سهلة ومعلومات دقيقة تساعدك على حساب السعرات، اختيار وجباتك بذكاء، وتحقيق التوازن الغذائي الذي يناسبك.
         </p>
 <hr style="width: 100%;height: 5px;background: gray;">
-        <p class="card-text"><small class="text-body-secondary">⬇️<i>اختر نوع برنامجك اليومي الصحي من خلال القوائم التالية </i></small></p>
+        <p class="card-text"><small class="text-body-secondary" onclick="scrollToMiddle()" style="cursor: pointer;">⬇️<i>اختر نوع برنامجك اليومي الصحي من خلال القوائم التالية </i></small></p>
       </div>
     </div>
   </div>
+</div><h1>للحصول على نتيجة متوافقة و مناسبة املء الحقول التالية</h1>
+<div id="calorieCalculator">
+  <h3>حاسبة السعرات اليومية</h3>
+  <label>العمر:</label><input type="number" id="age"><br>
+  <label>الطول (سم):</label><input type="number" id="height"><br>
+  <label>الوزن (كغ):</label><input type="number" id="weight"><br>
+  <label>الجنس:</label>
+  <select id="gender">
+    <option value="male">ذكر</option>
+    <option value="female">أنثى</option>
+  </select><br>
+  <label>النشاط:</label>
+  <select id="activity">
+    <option value="1.2">خامل</option>
+    <option value="1.55">متوسط</option>
+    <option value="1.9">نشيط</option>
+  </select><br>
+  <button onclick="calculateCalories()">احسب</button>
+  <p id="result"></p>
 </div>
   <section id="brecfast">
     
@@ -77,35 +97,45 @@
       <div class="accordion-item">
         <h2 class="accordion-header">
           <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne" style="background: rgb(177, 210, 245);">
-            Breckfast
+            Appetizers
           </button>
         </h2>
         <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
           <div class="accordion-body">
-            <div id="line"><strong>انقر على الحصة الغذائية و راقب النتيجة أسفل الشاشة</strong> <br> 🍳 وجبة الفطور: مفتاح الطاقة والتركيز منذ الصباح<br>
+            <div id="line"><strong>انقر على الحصة الغذائية و راقب النتيجة<h5 onclick="scrollY()" style="cursor: pointer;">أسفل الشاشة</h5> </strong> <br> 🍳 وجبة الفطور: مفتاح الطاقة والتركيز منذ الصباح<br>
               <code>🥑 اجعل فطورك لحظة استثمار في صحتك، لا مجرد وجبة عابرة.<br></code><a href="index2.html" target="_blank"> انقر هنا...</a>هل ترغب أن أساعدك في تصميم فطور صحي يناسب نمط حياتك؟<br>
             </div>
           <div class="accordion-body">
             <ul class="minue1">
-            <li cal="78"><div class="item-box"><img src="images/egg (1).png" alt="Egg"><h2>EGG</h2><h4>78 cal for 50g</h4></div></li>
-            <li cal="160"><div class="item-box"><img src="images/bread.png" alt="Bread"><h2>BREAD</h2><h4>160 cal for 60g</h4></div></li>
-            <li cal="150"><div class="item-box"><img src="images/tust.png" alt="Tust"><h2>TUST</h2><h4>150 cal for 60g</h4></div></li>
-            <li cal="130"><div class="item-box"><img src="images/white cheese.png" alt="White cheese"><h2>WHITE CHEESE</h2><h4>130cal for 50g</h4></div></li>
-            <li cal="120"><div class="item-box"><img src="images/milk.png" alt="Milk"><h2>MILK</h2><h4>120 cal for 250 ml</h4></div></li>
-            <li cal="64"><div class="item-box"><img src="images/hony.png" alt="Hony"><h2>HONY</h2><h4>64 cal for 21g</h4></div></li>
-            <li cal="100"><div class="item-box"><img src="images/lab.png" alt="Strained yogurt"><h2>STRAINED YOGURT</h2><h4>100 cal for 40g</h4></div></li>
-            <li cal="180"><div class="item-box"><img src="images/nuts.png" alt="Nuts"><h2>NUTS</h2><h4>180 cal for 30g</h4></div></li>
-            <li cal="150"><div class="item-box"><img src="images/oats.png" alt="Oats"><h2>OATS</h2><h4>150 cal for 40g</h4></div></li>
-            <li cal="150"><div class="item-box"><img src="images/زيتون.png" alt="Olive"><h2>OLIVE</h2><h4>75 cal for 50g</h4></div></li>
-            <li cal="60"><div class="item-box"><img src="images/Butter.png" alt="Olive"><h2>BUTTER</h2><h4>60 cal for 14g</h4></div></li>
-            <li cal="48"><div class="item-box"><img src="images/Apricot Jam.png" alt="Olive"><h2>APRICOT JAM</h2><h4>48 cal for 20g</h4></div></li>
+            <li cal="78"><div class="item-box"><img src="images/Appetizers/egg (1).png" alt="Egg"><h2>EGG</h2><h4>78 cal for 50g</h4></div></li>
+            <li cal="160"><div class="item-box"><img src="images/Appetizers/bread.png" alt="Bread"><h2>BREAD</h2><h4>160 cal for 60g</h4></div></li>
+            <li cal="150"><div class="item-box"><img src="images/Appetizers/tust.png" alt="Tust"><h2>TUST</h2><h4>150 cal for 60g</h4></div></li>
+            <li cal="130"><div class="item-box"><img src="images/Appetizers/white cheese.png" alt="White cheese"><h2>WHITE CHEESE</h2><h4>130cal for 50g</h4></div></li>
+            <li cal="120"><div class="item-box"><img src="images/Appetizers/milk.png" alt="Milk"><h2>MILK</h2><h4>120 cal for 250 ml</h4></div></li>
+            <li cal="64"><div class="item-box"><img src="images/Appetizers/hony.png" alt="Hony"><h2>HONY</h2><h4>64 cal for 21g</h4></div></li>
+            <li cal="100"><div class="item-box"><img src="images/Appetizers/lab.png" alt="Strained yogurt"><h2>STRAINED YOGURT</h2><h4>100 cal for 40g</h4></div></li>
+            <li cal="180"><div class="item-box"><img src="images/Appetizers/nuts.png" alt="Nuts"><h2>NUTS</h2><h4>180 cal for 30g</h4></div></li>
+            <li cal="90"><div class="item-box"><img src="images/Appetizers/oats.png" alt="Oats"><h2>OATS</h2><h4>90 cal for 200 ml</h4></div></li>
+            <li cal="45"><div class="item-box"><img src="images/Appetizers/زيتون.png" alt="Olive"><h2>OLIVE</h2><h4>45 cal for 15g</h4></div></li>
+            <li cal="60"><div class="item-box"><img src="images/Appetizers/Butter.png" alt="Butter"><h2>BUTTER</h2><h4>60 cal for 14g</h4></div></li>
+            <li cal="48"><div class="item-box"><img src="images/Appetizers/Apricot Jam.png" alt="Apricot Jam"><h2>APRICOT JAM</h2><h4>48 cal for 20g</h4></div></li>
+            <li cal="70"><div class="item-box"><img src="images/Appetizers/corn.png" alt="corn"><h2>corn</h2><h4>70 cal for 80g</h4></div></li>
+            <li cal="100"><div class="item-box"><img src="images/Appetizers/Yogurt.png" alt="Yogurt"><h2>Yogurt</h2><h4>100 cal for 200ml</h4></div></li>
+            <li cal="120"><div class="item-box"><img src="images/Appetizers/hummus.png" alt="hummus"><h2>hummus</h2><h4>120 cal for 40g</h4></div></li>
+            <li cal="35"><div class="item-box"><img src="images/Appetizers/baklajan.png" alt="baklajan"><h2>baklajan</h2><h4>35 cal for 100g</h4></div></li>
+            <li cal="30"><div class="item-box"><img src="images/Appetizers/brokli.png" alt="brokli"><h2>brokli</h2><h4>30 cal for 90g</h4></div></li>
             </ul>
             <hr style="width: 100%;height: 5px;background: gray;">
-            <u><h3 style="text-align: center;font-size: 50px;" >العصائر و الفواكه</h3></u>
+            <u><h3 style="text-align: center;font-size: 50px;" > الفواكه</h3></u>
             <ul class="minue1">
-            <li cal="60"><div class="item-box"><img src="images/Orange juice.png" alt="Orange juice"><h2>ORANGE JUICE</h2><h4>60 cal for 120 ml</h4></div></li>
-            <li cal="105"><div class="item-box"><img src="images/banana.png" alt="Banana"><h2>BANANA</h2><h4>105 cal for 120g</h4></div></li>
-            <li cal="160"><div class="item-box"><img src="images/avokado.png" alt="avokado"><h2>AVOKADO</h2><h4>160 cal for 100g</h4></div></li>
+            <li cal="60"><div class="item-box"><img src="images/fruits/dragon.png" alt="dragon"><h2>dragon</h2><h4>60 cal for 150g</h4></div></li>
+            <li cal="105"><div class="item-box"><img src="images/fruits/banana.png" alt="Banana"><h2>BANANA</h2><h4>105 cal for 120g</h4></div></li>
+            <li cal="160"><div class="item-box"><img src="images/fruits/avokado.png" alt="avokado"><h2>AVOKADO</h2><h4>160 cal for 100g</h4></div></li>
+            <li cal="75"><div class="item-box"><img src="images/fruits/Custard Apple.png" alt="Custard Apple"><h2>Custard Apple</h2><h4>75 cal for 100g</h4></div></li>
+            <li cal="45"><div class="item-box"><img src="images/fruits/Grapefruit.png" alt="Grapefruit"><h2>Grapefruit</h2><h4>45 cal for 120g</h4></div></li>
+            <li cal="40"><div class="item-box"><img src="images/fruits/kewi.png" alt="kewi"><h2>kewi</h2><h4>40 cal for 70g</h4></div></li>
+            <li cal="60"><div class="item-box"><img src="images/fruits/orange.png" alt="orange"><h2>orange</h2><h4>60 cal for 130g</h4></div></li>
+            <li cal="80"><div class="item-box"><img src="images/fruits/apple.jpg" alt="apple"><h2>apple</h2><h4>80 cal for 150g</h4></div></li>
             </ul>
             
           </div>
@@ -114,18 +144,19 @@
       <div class="accordion-item">
         <h2 class="accordion-header">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"  style="background: rgb(177, 210, 245);">
-            Lanch
+            Main dishes
           </button>
         </h2>
         <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
           <div class="accordion-body">
-            <strong>انقر علر الحصة الغذائية و راقب النتيجة أسفل الشاشة</strong> 
+            <strong>انقر علر الحصة الغذائية و راقب النتيجة<h5 onclick="scrollY()" style="cursor: pointer;">أسفل الشاشة</h5></strong> 
             <ul class="minue1">
-            <li cal="60"><div class="item-box"><img src="images/fish.png" alt="fish"><h2>FISH</h2><h4>60 cal for 120 ml</h4></div></li>
-            <li cal="105"><div class="item-box"><img src="images/Boiled Potatoes.png" alt="Boiled Potatoes"><h2>BOILED POTATOES</h2><h4>105 cal for 120g</h4></div></li>
-            <li cal="160"><div class="item-box"><img src="images/Pasta.png" alt="Pasta"><h2>PASTA</h2><h4>160 cal for 100g</h4></div></li>
-            <li cal="160"><div class="item-box"><img src="images/rice.png" alt="rice"><h2>RICE</h2><h4>160 cal for 100g</h4></div></li>
-            <li cal="160"><div class="item-box"><img src="images/Grilled Chicken.png" alt="Grilled Chicken"><h2>GRILLED CHICKEN</h2><h4>160 cal for 100g</h4></div></li>
+            <li cal="120"><div class="item-box"><img src="images/fish.png" alt="fish"><h2>FISH</h2><h4>120 cal for 100g</h4></div></li>
+            <li cal="90"><div class="item-box"><img src="images/Boiled Potatoes.png" alt="Boiled Potatoes"><h2>BOILED POTATOES</h2><h4>90 cal for 100g</h4></div></li>
+            <li cal="110"><div class="item-box"><img src="images/Pasta.png" alt="Pasta"><h2>PASTA</h2><h4>110 cal for 80g</h4></div></li>
+            <li cal="110"><div class="item-box"><img src="images/rice.png" alt="rice"><h2>RICE</h2><h4>110 cal for 90g</h4></div></li>
+            <li cal="165"><div class="item-box"><img src="images/Grilled Chicken.png" alt="Grilled Chicken"><h2>GRILLED CHICKEN</h2><h4>165 cal for 100g</h4></div></li>
+            <li cal="210"><div class="item-box"><img src="images/Grilled meat.png" alt="Grilled meat"><h2>Grilled meat</h2><h4>210 cal for 100g</h4></div></li>
             </ul>
           </div>
         </div>
@@ -133,32 +164,46 @@
       <div class="accordion-item">
         <h2 class="accordion-header">
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree" style="background: rgb(177, 210, 245);">
-            Dinner
+            salads
           </button>
         </h2>
         <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
           <div class="accordion-body">
-            <strong>انقر علر الحصة الغذائية و راقب النتيجة أسفل الشاشة</strong> <br> 🍳 وجبة الفطور: مفتاح الطاقة والتركيز منذ الصباح<br><code>🥑 اجعل فطورك لحظة استثمار في صحتك، لا مجرد وجبة عابرة.<br></code>هل تحب أن أساعدك في تصميم فطور صحي يناسب نمط حياتك؟<br>
+            <strong>انقر علر الحصة الغذائية و راقب النتيجة  <h5 onclick="scrollY()" style="cursor: pointer;">أسفل الشاشة</h5></strong> <br> 🍳 وجبة الفطور: مفتاح الطاقة والتركيز منذ الصباح<br><code>🥑 اجعل فطورك لحظة استثمار في صحتك، لا مجرد وجبة عابرة.<br></code>هل تحب أن أساعدك في تصميم فطور صحي يناسب نمط حياتك؟<br>
             <div class="accordion-body">
             <ul class="minue1">
-            <li cal="78"><div class="item-box"><img src="images/egg (1).jpg" alt="Egg"><h2>EGG</h2><h4>78 cal for 50g</h4></div></li>
-            <li cal="160"><div class="item-box"><img src="images/bread.jpg" alt="Bread"><h2>BREAD</h2><h4>160 cal for 60g</h4></div></li>
-            <li cal="150"><div class="item-box"><img src="images/tust.jpg" alt="Tust"><h2>TUST</h2><h4>150 cal for 60g</h4></div></li>
-            <li cal="130"><div class="item-box"><img src="images/white cheese.jpg" alt="White cheese"><h2>WHITE CHEESE</h2><h4>130cal for 50g</h4></div></li>
-            <li cal="120"><div class="item-box"><img src="images/milk.jpg" alt="Milk"><h2>MILK</h2><h4>120 cal for 250 ml</h4></div></li>
-            <li cal="64"><div class="item-box"><img src="images/hony.jpg" alt="Hony"><h2>HONY</h2><h4>64 cal for 21g</h4></div></li>
-            <li cal="105"><div class="item-box"><img src="images/banana.jpg" alt="Banana"><h2>BANANA</h2><h4>105 cal for 120g</h4></div></li>
-            <li cal="100"><div class="item-box"><img src="images/lab.jpg" alt="Strained yogurt"><h2>STRAINED YOGURT</h2><h4>100 cal for 40g</h4></div></li>
-            <li cal="180"><div class="item-box"><img src="images/nuts.jpg" alt="Nuts"><h2>NUTS</h2><h4>180 cal for 30g</h4></div></li>
-            <li cal="150"><div class="item-box"><img src="images/oats.jpg" alt="Oats"><h2>OATS</h2><h4>150 cal for 40g</h4></div></li>
+            <li cal="15"><div class="item-box"><img src="images/salads/Arugula-Salad.png" alt="Arugula-Salad"><h2>Arugula-Salad</h2><h4>15 cal for 50g</h4></div></li>
+            <li cal="90"><div class="item-box"><img src="images/salads/Fruit Salad.png" alt="Fruit Salad"><h2>Fruit Salad</h2><h4>90 cal for 150g</h4></div></li>
+            <li cal="30"><div class="item-box"><img src="images/salads/Vegetable Salad.png" alt=" Vegetable Salad"><h2>Vegetable Salad</h2><h4>30 cal for 100g</h4></div></li>
+           
             </ul>
             
           </div>
           </div>
         </div>
       </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo"  style="background: rgb(177, 210, 245);">
+            soups
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+          <div class="accordion-body">
+            <strong>انقر علر الحصة الغذائية و راقب النتيجة  <h5 onclick="scrollY()" style="cursor: pointer;">أسفل الشاشة</h5></strong> 
+            <ul class="minue1">
+            <li cal="160"><div class="item-box"><img src="images/soups/Lentil soup.png" alt="Lentil soup"><h2>Lentil soup</h2><h4>160 cal for 200 ml</h4></div></li>
+            <li cal="80"><div class="item-box"><img src="images/soups/Vegetable soup.png" alt="Vegetable soup"><h2>Vegetable soup</h2><h4>80 cal for 200 ml</h4></div></li>
+            <li cal="190"><div class="item-box"><img src="images/soups/Chicken Rice Soup.png" alt="Chicken Rice Soup"><h2>Chicken Rice Soup</h2><h4>190 cal for 200 ml</h4></div></li>
+            
+            </ul>
+          </div>
+        </div>
+      </div>
+      
     </div>
-
+     
+      
   </section>
   <section class="post">
             <div id="div1"><h3>سلة الحصص المختارة</h3></div>
@@ -187,10 +232,29 @@
 </a>
 
   </div>
-  <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Esse tempora facere, alias omnis modi praesentium quasi nihil quis unde debitis molestias laborum facilis velit sed minima harum est? Quaerat voluptates consequuntur officiis quae ducimus deleniti, distinctio eos, enim consectetur possimus quas. Dignissimos velit sed amet voluptatibus reiciendis quas est cumque aut ullam, in, unde consequuntur debitis fugit error explicabo. Voluptatibus aliquid quo nobis neque, pariatur laudantium quod necessitatibus enim quidem alias voluptas, debitis aliquam exercitationem hic ipsa aut error, officiis et culpa sunt nesciunt ab? Natus doloremque maiores veniam id laudantium commodi, facere, voluptas aperiam deserunt exercitationem dolorum quod ullam quia voluptatum officiis nulla adipisci suscipit laboriosam odio optio iusto dolor ipsam delectus amet! Harum aliquid praesentium eius minus quo quasi omnis eveniet deleniti mollitia, illum cum saepe corrupti placeat? Magnam veniam blanditiis iusto culpa animi harum, aut quo veritatis, optio, doloremque doloribus! Modi excepturi expedita ut debitis error nesciunt ex blanditiis nam, deleniti repudiandae mollitia eius est magnam totam libero obcaecati consequuntur voluptate animi natus eum? Non beatae similique cumque excepturi sed aliquam quis porro illum optio ex distinctio officia modi omnis laboriosam at perspiciatis pariatur vitae enim quidem, molestiae necessitatibus numquam odio eius? Beatae, voluptas vero voluptatibus aspernatur distinctio a eum quisquam voluptatum esse. Dolorem earum eum cum natus amet molestias aspernatur veniam, libero quo? Libero quidem eaque inventore? Est suscipit fugit, unde quasi in maxime perspiciatis facere possimus quae? Quia, fugiat iure. Aut impedit velit voluptatibus porro eaque commodi culpa, praesentium eveniet officia nostrum incidunt ea minima saepe vitae nesciunt obcaecati dolorum voluptate quisquam animi quam earum officiis quis? Enim amet, suscipit voluptas qui ipsum rerum optio deserunt nostrum natus repellendus quisquam rem dolor, nam adipisci alias consequatur. Alias, commodi ipsum nostrum at quasi reprehenderit, ut, dignissimos nulla perspiciatis sint reiciendis voluptatibus corrupti modi provident amet unde natus accusantium possimus est delectus maiores! Nam nihil quos excepturi necessitatibus eligendi nostrum amet inventore facere quis, modi nisi. Doloribus optio repudiandae, dignissimos animi ipsa maxime libero accusamus fugit possimus rerum voluptatem, repellat modi quis aliquid ullam facere saepe explicabo. Ullam velit ratione iure iusto. Ipsum mollitia magnam quisquam quo similique officia tenetur non doloremque ea fugiat laboriosam saepe tempore voluptas exercitationem temporibus, deserunt voluptate aspernatur numquam odit soluta accusantium quod, ratione vitae tempora. Maiores voluptatem odit, quo asperiores id soluta! Asperiores animi quibusdam molestias voluptatem sequi corrupti doloribus libero, et repudiandae voluptas sapiente iusto dolorum error velit rerum exercitationem. Quisquam ipsum deserunt eum ducimus obcaecati tempore quod tempora iusto, maiores praesentium doloribus velit at culpa excepturi optio distinctio accusamus placeat, impedit doloremque reprehenderit eligendi consequatur fugiat? Doloribus, assumenda amet vel numquam magnam cumque explicabo accusantium blanditiis consequatur debitis animi aspernatur, quasi perspiciatis laudantium ipsum cum. Explicabo laborum nemo obcaecati voluptates debitis officiis cum temporibus ullam doloribus velit. Provident explicabo consequuntur beatae id eaque hic quisquam, quo reiciendis quaerat quam mollitia rem tempore, a in vel saepe ipsam consectetur nesciunt? Modi a maiores nostrum deserunt ab distinctio, quas doloremque repudiandae perferendis quae earum accusamus iusto cumque enim quasi magni consequuntur?
-
+  <p>
+    🥗 التغذية السليمة: أساس الصحة
   </p>
-  
+  <h5>ان اختيار أصناف الطعام بشكل مدروس يُعد من أهم العوامل التي تؤثر على صحة الإنسان ونمط حياته. فالغذاء ليس مجرد وسيلة للشبع، بل هو وقود للجسم والعقل. يُنصح بالتركيز على الأطعمة الطبيعية وغير المصنعة، مثل الخضروات الطازجة، الفواكه الموسمية، الحبوب الكاملة، والبروتينات الصحية كالدجاج، السمك، والعدس. كما يُفضل تقليل تناول الدهون المشبعة، السكريات المكررة، والمأكولات السريعة التي قد تؤدي إلى مشاكل صحية على المدى الطويل. طريقة الطهي تلعب دورًا مهمًا أيضًا؛ فالشوي والسلق يحافظان على القيمة الغذائية ويقللان من الدهون الضارة، على عكس القلي. ولا ننسى أهمية شرب الماء وتجنب المشروبات الغازية والمحلاة.</h5>
+  <a href="https://mawdoo3.com/%D8%A3%D9%87%D9%85%D9%8A%D8%A9_%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9_%D9%88%D8%A7%D9%84%D8%BA%D8%B0%D8%A7%D8%A1_%D8%A7%D9%84%D8%B5%D8%AD%D9%8A" target="_blank">📚 أهمية الرياضة والغذاء الصحي – موقع موضوع</a>
+              <hr style="width: 100%;height: 5px;background: gray;">
+
+  <p>
+🏃‍♂️ الرياضة: مفتاح النشاط والحيوية
+  </p>
+  <h5>
+التمارين الرياضية تُعتبر مكملًا أساسيًا للتغذية السليمة، ولها دور كبير في تعزيز الصحة العامة. ممارسة الرياضة بانتظام تُحسّن الدورة الدموية، تقوّي القلب والعضلات، وتساعد في تنظيم مستويات السكر والكوليسترول في الدم. كما أن لها تأثيرًا نفسيًا إيجابيًا، إذ تُحفّز إفراز هرمونات السعادة مثل الإندورفين، وتقلل من التوتر والقلق. حتى التمارين البسيطة مثل المشي أو تمارين التمدد يمكن أن تُحدث فرقًا كبيرًا في المزاج والطاقة اليومية.
+  </h5>
+  <a href="https://www.essaouiranawras.com/2025/01/la-relation-entre-lalimentation-et-le-sport.html" target="_blank">📚 فوائد الرياضة على الصحة العامة – موقع الصويرة نورس</a>
+              <hr style="width: 100%;height: 5px;background: gray;">
+
+  <p>
+⚖️ التوازن بين الغذاء والرياضة
+  </p>
+  <h5>
+الجمع بين التغذية الصحية والنشاط البدني يخلق نمط حياة متوازن، ويقلل من خطر الإصابة بالأمراض المزمنة مثل السكري وارتفاع ضغط الدم. الاهتمام بالجسم لا يبدأ فقط من اختيار الطعام، بل ينعكس في كل حركة نقوم بها. لذلك، من الضروري أن يكون اختيار الطعام مدروسًا، وأن يُخصّص وقت منتظم لممارسة الرياضة. هذا التوازن هو مفتاح الحياة الصحية والسعيدة، ويمنح الإنسان طاقة وقدرة على مواجهة تحديات الحياة اليومية بثقة ونشاط.
+  </h5>
+  <a href="https://www.sohati.com/article/%D9%86%D8%B5%D8%A7%D8%A6%D8%AD-%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9/%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B2%D9%86-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85-%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A7%D9%84%D8%B1%D8%B4%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D8%AA%D8%AD%D9%85%D9%84%D9%8A%D9%86-%D8%A8%D9%87%D8%A7" target="_blank">📚 التوازن بين الطعام والرياضة – موقع صحتي</a>
   <script src="js/script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   
